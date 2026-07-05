@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "StreamForge",
+    "description": "GraphQL API for StreamForge: streaming ingest into partitioned Parquet segments with a queryable manifest index.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8080" }
+  ],
+  "item": [
+    {
+      "name": "Ingest events",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation($events:[RawEventInput!]!){ ingest(events:$events){ accepted segmentsFlushed } }\",\"variables\":{\"events\":[{\"stream\":\"fleet.telemetry\",\"timestamp\":1,\"key\":\"device-000\",\"payload\":\"hello\"},{\"stream\":\"fleet.telemetry\",\"timestamp\":2,\"key\":\"device-001\",\"payload\":\"world\"}]}}"
+        }
+      }
+    },
+    {
+      "name": "Flush buffers",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation{ flush }\"}"
+        }
+      }
+    },
+    {
+      "name": "Range query",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"query($in:RangeQueryInput!){ rangeQuery(input:$in){ stream timestamp key payloadLen segment } }\",\"variables\":{\"in\":{\"stream\":\"fleet.telemetry\",\"start\":0,\"end\":1000000,\"limit\":50}}}"
+        }
+      }
+    },
+    {
+      "name": "Store stats",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"query{ storeStats{ segments events streams partitions bytes } apiVersion }\"}"
+        }
+      }
+    },
+    {
+      "name": "Health - live",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health/live", "host": ["{{baseUrl}}"], "path": ["health", "live"] }
+      }
+    },
+    {
+      "name": "Health - ready",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health/ready", "host": ["{{baseUrl}}"], "path": ["health", "ready"] }
+      }
+    },
+    {
+      "name": "Metrics",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/metrics", "host": ["{{baseUrl}}"], "path": ["metrics"] }
+      }
+    }
+  ]
+}

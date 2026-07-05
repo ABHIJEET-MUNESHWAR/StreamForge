@@ -1,0 +1,22 @@
+[package]
+name = "streamforge-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "StreamForge GraphQL API surface (async-graphql)."
+
+[dependencies]
+streamforge-types = { workspace = true }
+streamforge-core = { workspace = true }
+
+async-graphql = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tokio-stream = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+streamforge-infra = { workspace = true }
+streamforge-resilience = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

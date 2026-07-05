@@ -1,0 +1,41 @@
+[package]
+name = "streamforge-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "StreamForge composition root: CLI, HTTP/GraphQL server, telemetry, demo."
+default-run = "streamforge-node"
+
+[dependencies]
+streamforge-types = { workspace = true }
+streamforge-core = { workspace = true }
+streamforge-infra = { workspace = true }
+streamforge-api = { workspace = true }
+streamforge-resilience = { workspace = true }
+
+tokio = { workspace = true }
+axum = { workspace = true }
+async-graphql = { workspace = true }
+async-graphql-axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+
+clap = { workspace = true }
+dotenvy = { workspace = true }
+anyhow = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+tower = { workspace = true }
+http-body-util = { workspace = true }
+
+[[bench]]
+name = "pipeline_bench"
+harness = false

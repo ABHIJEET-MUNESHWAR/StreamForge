@@ -1,0 +1,81 @@
+[workspace]
+members = ["crates/*"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ABHIJEET-MUNESHWAR/StreamForge"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures = "0.3"
+async-trait = "0.1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bytes = "1"
+
+# Errors
+thiserror = "2"
+anyhow = "1"
+
+# Columnar + object storage. arrow/parquet are released in lockstep (58.x);
+# object_store provides the cloud-ready (S3/GCS/Azure/local/in-memory) backend.
+arrow = "58"
+parquet = { version = "58", default-features = false, features = ["arrow", "snap"] }
+object_store = "0.13"
+
+# GraphQL + HTTP
+async-graphql = { version = "7", features = ["chrono"] }
+async-graphql-axum = "7"
+axum = { version = "0.8", features = ["ws"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "timeout", "cors"] }
+
+# Concurrency
+parking_lot = "0.12"
+dashmap = "6"
+rayon = "1"
+
+# Config / CLI
+clap = { version = "4", features = ["derive", "env"] }
+config = "0.14"
+dotenvy = "0.15"
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+metrics = "0.24"
+metrics-exporter-prometheus = "0.16"
+
+# Time / ids
+chrono = { version = "0.4", features = ["serde"] }
+
+# Testing / bench
+mockall = "0.13"
+proptest = "1"
+criterion = { version = "0.5", features = ["async_tokio"] }
+http-body-util = "0.1"
+
+# Internal crates
+streamforge-types = { path = "crates/streamforge-types" }
+streamforge-resilience = { path = "crates/streamforge-resilience" }
+streamforge-core = { path = "crates/streamforge-core" }
+streamforge-infra = { path = "crates/streamforge-infra" }
+streamforge-api = { path = "crates/streamforge-api" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[profile.bench]
+debug = true
+strip = false

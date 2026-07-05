@@ -1,0 +1,7 @@
+/target
+**/target
+Cargo.lock
+.env
+*.log
+data/
+*.parquet
